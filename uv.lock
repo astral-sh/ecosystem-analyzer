@@ -58,7 +58,7 @@ prek = [
 requires-dist = [
     { name = "click", specifier = "==8.5.0" },
     { name = "jinja2", specifier = "==3.1.6" },
-    { name = "mypy-primer", git = "https://github.com/hauntsaninja/mypy_primer?rev=4f8b6f3e4b3a970beb4eec66f0f84fc73a46cb3e" },
+    { name = "mypy-primer", git = "https://github.com/hauntsaninja/mypy_primer?rev=1abcf34f58c5658e72803cc0bc629ec5fe1d4663" },
     { name = "typing-extensions", specifier = ">=4.16.0" },
 ]
 
@@ -191,7 +191,7 @@ wheels = [
 [[package]]
 name = "mypy-primer"
 version = "0.1.0"
-source = { git = "https://github.com/hauntsaninja/mypy_primer?rev=4f8b6f3e4b3a970beb4eec66f0f84fc73a46cb3e#4f8b6f3e4b3a970beb4eec66f0f84fc73a46cb3e" }
+source = { git = "https://github.com/hauntsaninja/mypy_primer?rev=1abcf34f58c5658e72803cc0bc629ec5fe1d4663#1abcf34f58c5658e72803cc0bc629ec5fe1d4663" }
 dependencies = [
     { name = "tomlkit" },
 ]
