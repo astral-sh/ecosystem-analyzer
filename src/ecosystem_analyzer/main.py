@@ -236,7 +236,9 @@ def analyze(
     project_names = get_all_project_names(ecosystem_projects)
 
     flaky_project_names = (
-        set(Path(projects_flaky).read_text().splitlines()) if projects_flaky else None
+        set(Path(projects_flaky).read_text(encoding="utf-8").splitlines())
+        if projects_flaky
+        else None
     )
 
     manager = Manager(
@@ -362,7 +364,9 @@ def diff(
     project_names = get_all_project_names(ecosystem_projects)
 
     flaky_project_names = (
-        set(Path(projects_flaky).read_text().splitlines()) if projects_flaky else None
+        set(Path(projects_flaky).read_text(encoding="utf-8").splitlines())
+        if projects_flaky
+        else None
     )
 
     if num_shards is not None:
@@ -511,7 +515,9 @@ def history(
     project_names = get_all_project_names(ecosystem_projects)
 
     flaky_project_names = (
-        set(Path(projects_flaky).read_text().splitlines()) if projects_flaky else None
+        set(Path(projects_flaky).read_text(encoding="utf-8").splitlines())
+        if projects_flaky
+        else None
     )
 
     manager = Manager(
@@ -544,7 +550,7 @@ def history(
             "total_diagnostics": total_diagnostics,
         })
 
-    with Path(output).open("w") as json_file:
+    with Path(output).open("w", encoding="utf-8") as json_file:
         json.dump(HistoryData(statistics=statistics), json_file)
 
 
@@ -650,7 +656,7 @@ def generate_diff_statistics(
         inline_threshold=inline_threshold,
     )
 
-    Path(output).write_text(markdown_content)
+    Path(output).write_text(markdown_content, encoding="utf-8")
 
     print(f"Markdown statistics report generated at: {output}")
 
@@ -770,7 +776,7 @@ def parse_diagnostics(
     output_data = RunData(outputs=[run_output])
 
     output_path = Path(output)
-    with output_path.open("w") as json_file:
+    with output_path.open("w", encoding="utf-8") as json_file:
         json.dump(output_data, json_file, indent=4)
 
     logger.info(f"Parsed {len(diagnostics)} diagnostics and wrote to {output_path}")

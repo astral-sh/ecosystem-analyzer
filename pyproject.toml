@@ -36,14 +36,14 @@ extend-select = [
     "RUF",
     "SIM",
     "UP",
-    "read-whole-file",
-    "write-whole-file",
+    "manual-path-read",
+    "manual-path-write",
 ]
 
 ignore = [
     # Unnecessarily strict/pedantic
     "undocumented-public-init",
-    "blank-line-after-function",
+    "blank-line-after-function-docstring",
     # These are all enforced by, or incompatible with, the ruff formatter:
     "whitespace-before-punctuation",
     "line-too-long",

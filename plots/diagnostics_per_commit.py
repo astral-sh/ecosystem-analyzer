@@ -21,7 +21,7 @@ def read_from_json_and_plot(filename: str) -> None:
     import plotly.graph_objects as go
 
     # Read from JSON file
-    with open(filename) as json_file:
+    with open(filename, encoding="utf-8") as json_file:
         data = json.load(json_file)
 
     statistics = data["statistics"]
