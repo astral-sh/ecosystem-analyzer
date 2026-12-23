@@ -112,7 +112,7 @@ def _make_diff(
     paths = []
     for outputs in (old_outputs, new_outputs):
         with tempfile.NamedTemporaryFile(
-            mode="w", suffix=".json", delete=False
+            encoding="utf-8", mode="w", suffix=".json", delete=False
         ) as file:
             json.dump(RunData(outputs=outputs), file)
             paths.append(file.name)
@@ -120,10 +120,12 @@ def _make_diff(
 
 
 def _render_html(diff: DiagnosticDiff) -> str:
-    with tempfile.NamedTemporaryFile(mode="w", suffix=".html", delete=False) as file:
+    with tempfile.NamedTemporaryFile(
+        encoding="utf-8", mode="w", suffix=".html", delete=False
+    ) as file:
         html_path = file.name
     diff.generate_html_report(html_path)
-    return Path(html_path).read_text()
+    return Path(html_path).read_text(encoding="utf-8")
 
 
 class TestJsonRoundtrip:
@@ -156,20 +158,24 @@ class TestJsonRoundtrip:
             ]
         }
 
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f1:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f1:
             json.dump(old_data, f1)
             old_path = f1.name
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f2:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f2:
             json.dump(new_data, f2)
             new_path = f2.name
         with tempfile.NamedTemporaryFile(
-            mode="r", suffix=".html", delete=False
+            encoding="utf-8", mode="r", suffix=".html", delete=False
         ) as html:
             html_path = html.name
 
         diff = DiagnosticDiff(old_path, new_path)
         diff.generate_html_report(html_path)
-        rendered = Path(html_path).read_text()
+        rendered = Path(html_path).read_text(encoding="utf-8")
 
         assert 'id="project-kind-filter"' in rendered
         assert 'data-project-kind="example-kind"' in rendered
@@ -190,7 +196,9 @@ class TestJsonRoundtrip:
 
         data = {"outputs": [_make_output("proj", [diag])]}
 
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f:
             json.dump(data, f)
             path = f.name
 
@@ -218,7 +226,9 @@ class TestJsonRoundtrip:
 
         data = {"outputs": [_make_output("proj", [diag], flaky, flaky_runs=3)]}
 
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f:
             json.dump(data, f)
             path = f.name
 
@@ -260,10 +270,14 @@ class TestJsonRoundtrip:
         old_data = {"outputs": [_make_output("proj", [diag], old_flaky, flaky_runs=3)]}
         new_data = {"outputs": [_make_output("proj", [diag], new_flaky, flaky_runs=3)]}
 
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f1:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f1:
             json.dump(old_data, f1)
             old_path = f1.name
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f2:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f2:
             json.dump(new_data, f2)
             new_path = f2.name
 
@@ -287,10 +301,14 @@ class TestJsonRoundtrip:
         ]
         new_data = {"outputs": [_make_output("proj", [], new_flaky, flaky_runs=3)]}
 
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f1:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f1:
             json.dump(old_data, f1)
             old_path = f1.name
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f2:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f2:
             json.dump(new_data, f2)
             new_path = f2.name
 
@@ -1415,10 +1433,14 @@ info: Args: /tmp/new_commit/ty check ."""
         old_data = {"outputs": [_make_output("proj", [diag1])]}
         new_data = {"outputs": [_make_output("proj", [diag2])]}
 
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f1:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f1:
             json.dump(old_data, f1)
             old_path = f1.name
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f2:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f2:
             json.dump(new_data, f2)
             new_path = f2.name
 
@@ -1459,10 +1481,14 @@ info: Args: /tmp/new_commit/ty check ."""
             ]
         }
 
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f1:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f1:
             json.dump(old_data, f1)
             old_path = f1.name
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f2:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f2:
             json.dump(new_data, f2)
             new_path = f2.name
 
@@ -1868,10 +1894,14 @@ info: Args: /tmp/new_commit/ty check ."""
             "outputs": [_make_output("proj", [make_diag(new_int), make_diag(new_str)])]
         }
 
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f1:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f1:
             json.dump(old_data, f1)
             old_path = f1.name
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f2:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f2:
             json.dump(new_data, f2)
             new_path = f2.name
 
@@ -1905,10 +1935,14 @@ info: Args: /tmp/new_commit/ty check ."""
         }
         new_data = {"outputs": [_make_output("proj", [make_diag("aba")])]}
 
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f1:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f1:
             json.dump(old_data, f1)
             old_path = f1.name
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f2:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f2:
             json.dump(new_data, f2)
             new_path = f2.name
 
@@ -2048,10 +2082,14 @@ info: Args: /tmp/new_commit/ty check ."""
             ]
         }
 
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f1:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f1:
             json.dump(old_data, f1)
             old_path = f1.name
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f2:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f2:
             json.dump(new_data, f2)
             new_path = f2.name
 
@@ -2096,10 +2134,14 @@ info: Args: /tmp/new_commit/ty check ."""
             ]
         }
 
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f1:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f1:
             json.dump(old_data, f1)
             old_path = f1.name
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f2:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f2:
             json.dump(new_data, f2)
             new_path = f2.name
 
@@ -2137,10 +2179,14 @@ info: Args: /tmp/new_commit/ty check ."""
         old_data = {"outputs": [_make_output("proj", [diag], flaky_runs=5)]}
         new_data = {"outputs": [_make_output("proj", [diag, new_diag], flaky_runs=5)]}
 
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f1:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f1:
             json.dump(old_data, f1)
             old_path = f1.name
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f2:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f2:
             json.dump(new_data, f2)
             new_path = f2.name
 
@@ -2178,10 +2224,14 @@ info: Args: /tmp/new_commit/ty check ."""
             ]
         }
 
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f1:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f1:
             json.dump(old_data, f1)
             old_path = f1.name
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f2:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f2:
             json.dump(new_data, f2)
             new_path = f2.name
 
@@ -2210,10 +2260,14 @@ info: Args: /tmp/new_commit/ty check ."""
         old_data = {"outputs": [_make_output("proj", [diag])]}
         new_data = {"outputs": [_make_output("proj", [diag], new_flaky, flaky_runs=3)]}
 
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f1:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f1:
             json.dump(old_data, f1)
             old_path = f1.name
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f2:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f2:
             json.dump(new_data, f2)
             new_path = f2.name
 
@@ -2243,10 +2297,14 @@ info: Args: /tmp/new_commit/ty check ."""
         old_data = {"outputs": [_make_output("proj", [diag])]}
         new_data = {"outputs": [_make_output("proj", [diag, new_diag])]}
 
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f1:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f1:
             json.dump(old_data, f1)
             old_path = f1.name
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f2:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f2:
             json.dump(new_data, f2)
             new_path = f2.name
 
@@ -2290,10 +2348,14 @@ info: Args: /tmp/new_commit/ty check ."""
             ]
         }
 
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f1:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f1:
             json.dump(old_data, f1)
             old_path = f1.name
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f2:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f2:
             json.dump(new_data, f2)
             new_path = f2.name
 
@@ -2316,10 +2378,14 @@ info: Args: /tmp/new_commit/ty check ."""
         old_data = {"outputs": []}
         new_data = {"outputs": [_make_output("new_proj", [], flaky, flaky_runs=3)]}
 
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f1:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f1:
             json.dump(old_data, f1)
             old_path = f1.name
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f2:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f2:
             json.dump(new_data, f2)
             new_path = f2.name
 
@@ -2348,10 +2414,14 @@ info: Args: /tmp/new_commit/ty check ."""
         old_data = {"outputs": [_make_output("old_proj", [], flaky, flaky_runs=3)]}
         new_data = {"outputs": []}
 
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f1:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f1:
             json.dump(old_data, f1)
             old_path = f1.name
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f2:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f2:
             json.dump(new_data, f2)
             new_path = f2.name
 
@@ -2380,10 +2450,14 @@ info: Args: /tmp/new_commit/ty check ."""
             ]
         }
 
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f1:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f1:
             json.dump(old_data, f1)
             old_path = f1.name
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f2:
+        with tempfile.NamedTemporaryFile(
+            encoding="utf-8", mode="w", suffix=".json", delete=False
+        ) as f2:
             json.dump(new_data, f2)
             new_path = f2.name
 

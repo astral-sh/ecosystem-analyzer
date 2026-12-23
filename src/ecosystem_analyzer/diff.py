@@ -167,7 +167,7 @@ class DiagnosticDiff:
 
     def _load_json(self, file_path: str) -> RunData:
         """Load and parse a JSON file."""
-        with open(file_path) as f:
+        with open(file_path, encoding="utf-8") as f:
             data = json.load(f)
 
         return data  # ty: ignore[unsound-return]
@@ -1922,13 +1922,13 @@ class DiagnosticDiff:
         os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
 
         # Render the template and write to file
-        Path(output_path).write_text(template.render(context))
+        Path(output_path).write_text(template.render(context), encoding="utf-8")
 
         print(f"HTML report generated at: {output_path}")
 
     def save_json_diff(self, output_path: str) -> None:
         """Save the computed diffs as a JSON file."""
-        with open(output_path, "w") as f:
+        with open(output_path, "w", encoding="utf-8") as f:
             json.dump(self.diffs, f, indent=2)
 
         print(f"JSON diff saved to: {output_path}")
@@ -1972,7 +1972,7 @@ class DiagnosticDiff:
         os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
 
         # Render the template and write to file
-        Path(output_path).write_text(template.render(context))
+        Path(output_path).write_text(template.render(context), encoding="utf-8")
 
         print(f"Timing diff HTML report generated at: {output_path}")
 

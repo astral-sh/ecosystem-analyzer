@@ -143,7 +143,7 @@ def generate_html_report(
     )
 
     # Write output file
-    Path(output_path).write_text(html_content)
+    Path(output_path).write_text(html_content, encoding="utf-8")
 
     return output_path
 
@@ -158,7 +158,7 @@ def generate(
     diagnostics_path = Path(diagnostics_path)
     output_path = Path(output_path)
 
-    with open(diagnostics_path) as f:
+    with open(diagnostics_path, encoding="utf-8") as f:
         data: RunData = json.load(f)  # ty: ignore[unsound-assignment]
     diagnostics = process_diagnostics(data, max_diagnostics_per_project)
 
